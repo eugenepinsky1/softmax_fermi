@@ -44,13 +44,14 @@ def run_cs(X, y, K, C):
         except Exception as e:
             print("vertex failed:", str(e)[:80]); Pv.append(Pme * np.nan)
     H = ct.entropy_rows
+    ent = lambda P: float(C * H(P).sum()) if np.all(np.isfinite(P)) else None
     # points whose free set excludes the correct class: two species share a site
     shared = np.array([len(a) > 1 and y[i] not in a for i, a in enumerate(act)])
     out.update(V0=r["V0"], V_ip=r["V_ip"], n_free=int(free.sum()), n_bound=int(bound.sum()),
                n_nonsv=int(n - free.sum() - bound.sum()),
                n_ties3=int(sum(len(a) > 2 for a in act)), n_shared=int(shared.sum()),
-               S_maxent=C * H(Pme).sum(), S_center=C * H(Pc).sum(),
-               S_vertex=[float(C * H(P).sum()) for P in Pv],
+               S_maxent=C * H(Pme).sum(), S_center=ent(Pc),
+               S_vertex=[ent(P) for P in Pv],   # None where the solver failed
                S_ipdual=C * H(np.clip(r["P_ip"], 0, 1)).sum(),
                bound_activeset=C * float(sum(np.log(len(a)) for a in act)),
                bound_lnK=C * free.sum() * np.log(K), face_residual=res_me)
