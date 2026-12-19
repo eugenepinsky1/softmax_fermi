@@ -8,9 +8,11 @@ Reproduces every number, table and figure of the paper.
 - `experiments.py` — all experiments (Iris petal plane, Iris four features, handwritten digits); writes `results.json`.
 - `figures.py` — Figures 1–4 from `results.json`, written to `figures/`.
 - `counting.py` — counting statistics of Section 8 (species covariance, conditions of Theorem 3, Curie-law limit); writes `counting.json`.
+- `bpp_pricing.py` — Sections 8.3 and 8.4: Bernoulli–Poisson–Pascal species rates (Table 1, exact weighted count distribution vs. the self-consistent fugacities; the T = 0 Bernoulli cap and its ν-SVM primal), the pricing identity and class-wise derivatives of the expected cost on the digits (Table 2), and shadow prices of training points (leave-one-out bracket, envelope identity); writes `bpp_pricing.json`.
 
 Requirements: Python 3.10+, numpy, scipy, scikit-learn, matplotlib, cvxpy (with Clarabel and HiGHS).
 
     python experiments.py   # about one minute
     python figures.py
     python counting.py      # about half a minute
+    python bpp_pricing.py   # under a minute
